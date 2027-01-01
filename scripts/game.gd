@@ -117,7 +117,7 @@ func _setup_audio() -> void:
 		sfx_players.append(player)
 	var sound_names := ["collect_seed", "puzzle_success", "puzzle_fail", "magic_pulse", "sword_swipe", "damage", "world_gate"]
 	for sound_name in sound_names:
-		var sound_path := "res://assets/audio/" + sound_name + ".ogg"
+		var sound_path: String = "res://assets/audio/" + str(sound_name) + ".ogg"
 		if ResourceLoader.exists(sound_path):
 			sfx_bank[sound_name] = load(sound_path)
 

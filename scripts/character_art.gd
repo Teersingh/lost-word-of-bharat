@@ -144,7 +144,7 @@ static func build_aarav(parent: Node3D) -> Dictionary:
 		_cylinder(arm, "WristWrap", Vector3(0, -0.78, 0), 0.115, 0.12, 0.10, gold)
 		_sphere(arm, "Hand", Vector3(0, -0.88, -0.01), Vector3(0.15, 0.14, 0.13), skin)
 		_capsule(arm, "FingerDetail", Vector3(0, -0.96, -0.07), 0.035, 0.11, skin)
-	_box(arm, "SleeveTrim", Vector3(0, -0.39, -0.005), Vector3(0.255, 0.075, 0.22), saffron)
+	    _box(arm, "SleeveTrim", Vector3(0, -0.39, -0.005), Vector3(0.255, 0.075, 0.22), saffron)
 
 	# Scarf collar and a pair of tails that sway while running.
 	_cylinder(bob, "ScarfCollar", Vector3(0, 1.46, 0), 0.19, 0.19, 0.12, saffron)
