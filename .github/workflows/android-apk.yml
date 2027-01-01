@@ -42,7 +42,8 @@ jobs:
           cp -a templates-unpacked/templates/. "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
 
       - name: Import project
-        run: "$GODOT_BIN" --headless --editor --path . --quit
+        run: |
+            "$GODOT_BIN" --headless --editor --path . --quit
 
       - name: Export APK
         env:
