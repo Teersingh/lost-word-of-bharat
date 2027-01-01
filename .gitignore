@@ -1,0 +1,13 @@
+# Godot editor/import cache
+.godot/
+.import/
+
+# Android exports and local builds
+build/
+*.apk
+*.aab
+
+# OS/editor clutter
+.DS_Store
+Thumbs.db
+.vscode/

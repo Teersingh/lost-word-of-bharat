@@ -3,32 +3,40 @@ class_name KiriCompanion
 
 var hero: Node3D
 var phase := 0.0
-var glow: MeshInstance3D
+var visual: Node3D
+var bob: Node3D
+var tail_left: Node3D
+var tail_center: Node3D
+var tail_right: Node3D
 
 func _ready() -> void:
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.38
-	mesh.height = 0.76
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("#65d9f0")
-	mat.emission_enabled = true
-	mat.emission = Color("#168bb8")
-	mat.emission_energy_multiplier = 1.5
-	mesh.material = mat
-	glow = MeshInstance3D.new()
-	glow.mesh = mesh
-	add_child(glow)
-	var ear_mesh := SphereMesh.new()
-	ear_mesh.radius = 0.13
-	ear_mesh.height = 0.26
-	for side in [-1.0, 1.0]:
-		var ear := MeshInstance3D.new()
-		ear.mesh = ear_mesh
-		ear.position = Vector3(side * 0.27, 0.22, 0)
-		glow.add_child(ear)
+	var parts := CharacterArt.build_kiri(self)
+	visual = parts["root"]
+	bob = parts["bob"]
+	tail_left = parts["tail_left"]
+	tail_center = parts["tail_center"]
+	tail_right = parts["tail_right"]
+	global_position = Vector3(1.0, 2.1, 6.0)
 
 func _process(delta: float) -> void:
 	phase += delta
 	if is_instance_valid(hero):
-		var target := hero.global_position + Vector3(1.1, 1.5 + sin(phase * 2.4) * 0.18, 1.0)
-		global_position = global_position.lerp(target, minf(1.0, delta * 4.0))
+		var side := hero.global_transform.basis.x
+		var behind := hero.global_transform.basis.z
+		var target := hero.global_position + side * 1.0 + Vector3.UP * (1.55 + sin(phase * 2.4) * 0.16) + behind * 0.55
+		global_position = global_position.lerp(target, minf(1.0, delta * 3.8))
+		var look_dir := hero.global_position - global_position
+		look_dir.y = 0.0
+		if look_dir.length_squared() > 0.02:
+			visual.rotation.y = lerp_angle(visual.rotation.y, atan2(-look_dir.x, -look_dir.z), delta * 3.0)
+	if is_instance_valid(bob):
+		bob.position.y = sin(phase * 2.4) * 0.08
+		bob.rotation.z = sin(phase * 1.4) * 0.045
+	if is_instance_valid(tail_left):
+		tail_left.rotation.x = sin(phase * 3.0) * 0.20
+		tail_left.rotation.y = sin(phase * 2.0) * 0.12
+	if is_instance_valid(tail_center):
+		tail_center.rotation.x = cos(phase * 2.6) * 0.15
+	if is_instance_valid(tail_right):
+		tail_right.rotation.x = -sin(phase * 3.0 + 0.7) * 0.20
+		tail_right.rotation.y = -sin(phase * 2.0) * 0.12
